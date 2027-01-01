@@ -1,0 +1,41 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Email Verification | AuthHub
+{% endblock %}
+
+{% block content %}
+
+{% if verified %}
+
+    <h1>Email Verified!</h1>
+
+    <p>{{ message }}</p>
+
+    <a href="{% url 'login' %}">
+        Go to Login
+    </a>
+
+{% else %}
+
+    <h1>Verification Failed</h1>
+
+    <p>{{ message }}</p>
+
+    {% if show_resend_link %}
+
+        <a href="{% url 'resend_verification' %}">
+            Request a New Verification Link
+        </a>
+
+    {% elif show_register_link %}
+
+        <a href="{% url 'register' %}">
+            Register Again
+        </a>
+
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}

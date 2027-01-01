@@ -1,0 +1,106 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Active Sessions | AuthHub
+{% endblock %}
+
+{% block content %}
+
+<h1>Active Sessions</h1>
+
+<p>
+    Here you can see the devices currently signed in to your account.
+</p>
+
+<p>
+    Active sessions: {{ active_session_count }}
+</p>
+
+{% if sessions %}
+
+    <form
+        method="POST"
+        action="{% url 'revoke_all_sessions' %}"
+    >
+
+        {% csrf_token %}
+
+        <button type="submit">
+            Log Out All Devices
+        </button>
+
+    </form>
+
+    {% for session in sessions %}
+
+        <hr>
+
+        <h2>
+            {% if session.is_current %}
+                This Device
+            {% else %}
+                Other Device
+            {% endif %}
+        </h2>
+
+        <p>
+            <strong>IP Address:</strong>
+            {{ session.ip_address|default:"Not available" }}
+        </p>
+
+        <p>
+            <strong>Browser and Device:</strong>
+            {{ session.user_agent|default:"Not available" }}
+        </p>
+
+        <p>
+            <strong>Signed In:</strong>
+            {{ session.created_at|date:"M j, Y, P" }}
+        </p>
+
+        <p>
+            <strong>Last Active:</strong>
+            {{ session.last_activity_at|date:"M j, Y, P" }}
+        </p>
+
+        {% if session.is_current %}
+
+            <p>
+                <strong>This is the session you are currently using.</strong>
+            </p>
+
+        {% else %}
+
+            <form
+                method="POST"
+                action="{% url 'revoke_session' session.id %}"
+            >
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    Sign Out This Device
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% endfor %}
+
+{% else %}
+
+    <p>
+        No active sessions were found.
+    </p>
+
+{% endif %}
+
+<hr>
+
+<p>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</p>
+
+{% endblock %}

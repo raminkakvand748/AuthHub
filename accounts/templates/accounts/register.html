@@ -1,0 +1,28 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Register | AuthHub
+{% endblock %}
+
+{% block content %}
+
+<h1>Create your AuthHub account</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p>
+    Already registered but didn't receive a verification email?
+    <a href="{% url 'resend_verification' %}">
+        Resend verification email
+    </a>.
+</p>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Email Address Changed | AuthHub{% endblock %}
+
+{% block content %}
+
+<h1>Email Address Changed Successfully</h1>
+
+<p>
+    Your AuthHub email address has been updated.
+</p>
+
+<p>
+    Your new address is now associated with your account.
+</p>
+
+<p>
+    You can continue using your existing session.
+</p>
+
+<p>
+    <a href="{% url 'dashboard' %}">Return to Dashboard</a>
+</p>
+
+{% endblock %}

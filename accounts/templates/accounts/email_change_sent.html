@@ -1,0 +1,60 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Email Change Request | AuthHub{% endblock %}
+
+{% block content %}
+
+{% if email_sent %}
+
+    <h1>Confirmation Email Sent</h1>
+
+    <p>
+        We sent an email-change confirmation link to:
+    </p>
+
+    <p>
+        <strong>{{ email }}</strong>
+    </p>
+
+    <p>
+        Please check your inbox and follow the confirmation link.
+    </p>
+
+    <p>
+        The link expires after 24 hours.
+    </p>
+
+    <p>
+        Your current email address has not been changed yet.
+    </p>
+
+{% else %}
+
+    <h1>Unable to Send Confirmation Email</h1>
+
+    <p>
+        We could not send the confirmation email to
+        <strong>{{ email }}</strong>.
+    </p>
+
+    <p>
+        Your current email address remains unchanged.
+        Your pending request has been saved.
+    </p>
+
+    <p>
+        You can try requesting the confirmation email again
+        after the cooldown period.
+    </p>
+
+{% endif %}
+
+<p>
+    <a href="{% url 'email_change' %}">Return to Email Settings</a>
+</p>
+
+<p>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</p>
+
+{% endblock %}

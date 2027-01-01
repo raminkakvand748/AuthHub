@@ -1,0 +1,39 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Notification Moderation | AuthHub
+{% endblock %}
+
+{% block content %}
+
+<h1>Notification Moderation</h1>
+
+<p>Welcome, {{ user.username }}!</p>
+
+<h2>All Notifications</h2>
+
+<ul>
+
+    {% for notification in notifications %}
+
+        <li>
+            <strong>
+                {{ notification.recipient.username }}
+            </strong>
+
+            : {{ notification.message }}
+
+            <small>
+                ({{ notification.created_at }})
+            </small>
+        </li>
+
+    {% empty %}
+
+        <li>No notifications found.</li>
+
+    {% endfor %}
+
+</ul>
+
+{% endblock %}

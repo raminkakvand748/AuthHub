@@ -1,0 +1,23 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Edit Profile | AuthHub
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Your Profile</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Changes</button>
+
+</form>
+
+<a href="{% url 'my_profile' %}">Cancel</a>
+
+{% endblock %}

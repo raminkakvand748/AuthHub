@@ -1,0 +1,28 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Send a Message
+{% endblock %}
+
+{% block content %}
+
+    {% if submitted %}
+        <h3>Message received!</h3>
+        <p>Username: {{ username }}</p>
+        <p>Message: {{ message }}</p>
+        {% if rate is not None and rate != "None" %}
+        <p>rate: {{ rate }}</p>
+        {% endif %}
+    {% endif %}
+
+    <h2>Send us a message</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit</button>
+    </form>
+
+{% endblock %}

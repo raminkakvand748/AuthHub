@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AuthHub{% endblock %}</title>
+</head>
+<body>
+
+    <header>
+        <h1>AuthHub</h1>
+
+        <nav>
+
+            <a href="{% url 'home' %}">Home</a>
+            |
+            <a href="{% url 'hello' %}">Hello</a>
+            |
+            <a href="{% url 'message' %}">Send a Message</a>
+
+            {% if user.is_authenticated %}
+
+                |
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                |
+                <a href="{% url 'my_profile' %}">My Profile</a>
+
+                |
+                Welcome, {{ user.username }}!
+
+                <form
+                    method="POST"
+                    action="{% url 'logout' %}"
+                    style="display: inline;"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit">Logout</button>
+
+                </form>
+
+            {% else %}
+
+                |
+                <a href="{% url 'register' %}">Register</a>
+                |
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+
+            {% if perms.accounts.view_notification %}
+
+                |
+                <a href="{% url 'notification_moderation' %}">
+                    Notification Moderation
+                </a>
+
+            {% endif %}
+
+        </nav>
+    </header>
+
+    <hr>
+
+    {% if messages %}
+
+        <ul class="messages">
+
+            {% for message in messages %}
+
+                <li class="{{ message.tags }}">
+                    {{ message }}
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>AuthHub - My Django Learning Project</p>
+    </footer>
+
+</body>
+</html>

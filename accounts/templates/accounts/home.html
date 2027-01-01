@@ -1,0 +1,31 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    {{ page_title }}
+{% endblock %}
+
+{% block content %}
+
+    <h2>{{ page_title }}</h2>
+
+    {% if user.is_authenticated %}
+        <h3>Welcome, {{ user.get_username }}!</h3>
+    {% else %}
+        <h3>Welcome, guest!</h3>
+    {% endif %}
+
+    <h3>Features</h3>
+
+    <ul>
+        {% for item in features %}
+            <li>{{ item }}</li>
+        {% empty %}
+            <li>No features available.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        <a href="{% url 'hello' %}">Visit the Hello page</a>
+    </p>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Dashboard | AuthHub
+{% endblock %}
+
+{% block content %}
+
+<h1>Your Dashboard</h1>
+
+<p>Welcome, {{ user.username }}!</p>
+
+<p>You are successfully authenticated.</p>
+
+<hr>
+
+<h2>Account Settings</h2>
+
+<p>
+    <a href="{% url 'profile_edit' %}">Edit Profile</a>
+</p>
+
+<p>
+    <a href="{% url 'email_change' %}">Change Email Address</a>
+</p>
+
+<p>
+    <a href="{% url 'password_change' %}">Change Password</a>
+</p>
+
+<p>
+    <a href="{% url 'active_sessions' %}">Manage Active Sessions</a>
+</p>
+
+{% endblock %}

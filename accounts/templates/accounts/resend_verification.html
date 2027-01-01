@@ -1,0 +1,33 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    Resend Verification Email | AuthHub
+{% endblock %}
+
+{% block content %}
+
+<h1>Resend Verification Email</h1>
+
+<p>
+    Enter the email address associated with your account.
+    If an eligible account exists, we'll send you a new verification link.
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Send verification email</button>
+
+</form>
+
+<p>
+    Don't have an account yet?
+    <a href="{% url 'register' %}">
+        Register here
+    </a>.
+</p>
+
+{% endblock %}

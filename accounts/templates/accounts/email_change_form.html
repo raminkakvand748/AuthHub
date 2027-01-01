@@ -1,0 +1,50 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Change Email Address | AuthHub{% endblock %}
+
+{% block content %}
+
+<h1>Change Email Address</h1>
+
+<p>
+    Your current email address will remain unchanged until
+    you verify ownership of your new address.
+</p>
+
+{% if pending_email %}
+<hr>
+
+<h2>Pending Email Change</h2>
+
+<p>
+    You currently have a pending request for:
+    <strong>{{ pending_email }}</strong>
+</p>
+
+<p>
+    You can request another address or cancel this request.
+</p>
+
+<form method="POST" action="{% url 'email_change_cancel' %}">
+    {% csrf_token %}
+    <button type="submit">Cancel Pending Request</button>
+</form>
+
+<hr>
+{% endif %}
+
+<h2>Request a New Email Address</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Request Email Change</button>
+</form>
+
+<p>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</p>
+
+{% endblock %}
